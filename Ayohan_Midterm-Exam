@@ -1,0 +1,103 @@
+# Intramurals Sports Tracker - BSIT 1B
+
+# Hardcoded sports events
+sports = [
+    {"number": 1, "name": "Basketball", "category": "Team"},
+    {"number": 2, "name": "Volleyball", "category": "Team"},
+    {"number": 3, "name": "Badminton", "category": "Individual"},
+    {"number": 4, "name": "Chess", "category": "Individual"},
+    {"number": 5, "name": "Table Tennis", "category": "Individual"}
+]
+
+# Get section name and coordinator
+print("=" * 70)
+section = input("Class section: ")
+coordinator = input("Coordinator name: ")
+
+# Display sports events with categories
+print("\nINTRAMURALS -- SPORTS EVENTS")
+for sport in sports:
+    print(f"{sport['number']}. {sport['name']} [{sport['category']}]")
+
+# Game entries
+games = []
+total_points = 0
+
+print("\n")
+for game_num in range(1, 5):
+    print(f"--- GAME {game_num} ---")
+   
+    # Validate sport choice
+    while True:
+        try:
+            sport_choice = int(input("Sport number (0 to skip): "))
+            if sport_choice == 0 or (1 <= sport_choice <= 5):
+                break
+            else:
+                print("Invalid sport number. Please enter 1-5 or 0 to skip.")
+        except ValueError:
+            print("Invalid input. Please enter a number (1-5 or 0 to skip).")
+   
+    if sport_choice == 0:
+        games.append({"number": game_num, "sport": None, "opponent": None, "result": None, "points": None, "skipped": True})
+    elif 1 <= sport_choice <= 5:
+        opponent = input("Opposing section: ")
+       
+        # Validate result input
+        while True:
+            result = input("Result (W/L): ").upper().strip()
+            if result in ["W", "L"]:
+                break
+            print("Invalid result. Please enter W for Win or L for Loss.")
+       
+        # Find sport details
+        sport_name = next(s["name"] for s in sports if s["number"] == sport_choice)
+        sport_category = next(s["category"] for s in sports if s["number"] == sport_choice)
+       
+        # Calculate points
+        points = 3 if result == "W" else 0
+        total_points += points
+       
+        result_text = "WIN" if result == "W" else "LOSS"
+       
+        games.append({
+            "number": game_num,
+            "sport": sport_name,
+            "category": sport_category,
+            "opponent": opponent,
+            "result": result_text,
+            "points": points,
+            "skipped": False
+        })
+   
+    print()
+
+# Determine standing
+if total_points >= 9:
+    standing = "GOLD CONTENDER"
+elif total_points >= 6:
+    standing = "SILVER PUSH"
+else:
+    standing = "KEEP FIGHTING!"
+
+# Display results board
+print("=" * 70)
+print(f"{section} -- GAME RESULTS BOARD")
+print(f"Coordinator : {coordinator}")
+print("=" * 70)
+
+game_count = 1
+for game in games:
+    if not game["skipped"]:
+        print(f"[{game_count}] {game['sport']}")
+        print(f"    VS {game['opponent']}")
+        print(f"    [{game['category']}]")
+        print(f"    Result: {game['result']} | Points: {game['points']}")
+        game_count += 1
+
+print("=" * 70)
+print(f"Total Points: {total_points}")
+print(f"Standing: {standing}")
+print("=" * 70)
+
+
